@@ -36,3 +36,6 @@ graphify-out/
 /postman/
 __pycache__/
 *.pyc
+
+# Tệp khóa tạm của Word
+~$*
