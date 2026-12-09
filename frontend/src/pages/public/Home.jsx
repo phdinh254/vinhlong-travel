@@ -45,13 +45,13 @@ export default function Home() {
   const root = useReveal()
 
   useEffect(() => {
-    // Tour phổ biến: ưu tiên tour nổi bật, bổ sung tour khác cho đủ 3
+    // Tour phổ biến: ưu tiên tour nổi bật, bổ sung tour khác cho đủ 6
     Promise.all([
-      api.get('/api/v1/tours', { params: { featured: true, size: 3 } }),
-      api.get('/api/v1/tours', { params: { size: 6 } }),
+      api.get('/api/v1/tours', { params: { featured: true, size: 6 } }),
+      api.get('/api/v1/tours', { params: { size: 12 } }),
     ]).then(([a, b]) => {
       const list = [...a.data.items]
-      for (const t of b.data.items) if (list.length < 3 && !list.some((x) => x.id === t.id)) list.push(t)
+      for (const t of b.data.items) if (list.length < 6 && !list.some((x) => x.id === t.id)) list.push(t)
       setTours(list)
       setTongTour(b.data.total)
     }).catch(() => setTours([]))
