@@ -4,7 +4,7 @@ Backend đã viết lại hoàn toàn (nhánh `hoanglong`). Frontend hiện vẫ
 
 - **Chi tiết từng trường, ví dụ request/response**: mở Swagger `http://localhost:8081/swagger-ui.html` khi backend đang chạy. Swagger luôn đúng với code; tài liệu này chỉ chỉ đường.
 - **Thử nhanh**: bộ Postman `backend/postman/VinhLong Tour API/` có request mẫu chạy được cho mọi chức năng.
-- **Dữ liệu để thử giao diện**: chạy backend với profile `dev` (xem README) sẽ có sẵn 4 tour, đợt khởi hành, đơn mẫu, bài viết, cấu hình trang. Admin `admin@vinhlongtour.vn` / `Admin@12345`, khách `khach@demo.vn` / `Demo@12345`.
+- **Dữ liệu để thử giao diện**: chạy backend với profile `dev` (xem README) sẽ có sẵn 8 tour, đợt khởi hành, đơn mẫu, bài viết, cấu hình trang. Admin `admin@vinhlongtour.vn` / `Admin@12345`, khách `khach@demo.vn` / `Demo@12345`.
 
 ## 1. Quy tắc chung đã đổi
 

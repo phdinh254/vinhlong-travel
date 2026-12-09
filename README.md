@@ -52,7 +52,7 @@ Khoảng 30 giây sau backend chạy ở http://localhost:8081. Bảng trong CSD
 |---|---|
 | Admin | `admin@vinhlongtour.vn` / `Admin@12345` |
 | Khách mẫu | `khach@demo.vn` / `Demo@12345` (có sẵn một đơn đã thanh toán) |
-| Dữ liệu | 38 điểm đến thật, 4 tour đang bán với 12 đợt khởi hành trong tháng tới, chính sách hủy, điểm đón, phụ thu, 3 đơn ở 3 trạng thái, bài viết, cấu hình trang, một tin nhắn liên hệ |
+| Dữ liệu | 38 điểm đến thật, 8 tour đang bán với 24 đợt khởi hành trong tháng tới, chính sách hủy, điểm đón, phụ thu, 3 đơn ở 3 trạng thái, bài viết, cấu hình trang, một tin nhắn liên hệ |
 
 | Địa chỉ | Nội dung |
 |---|---|

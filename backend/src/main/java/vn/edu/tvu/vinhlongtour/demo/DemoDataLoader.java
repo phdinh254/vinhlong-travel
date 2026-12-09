@@ -68,7 +68,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Nạp dữ liệu demo khi chạy ở profile {@code dev} và CSDL chưa có tour nào: 4 tour trên các điểm đến thật,
+ * Nạp dữ liệu demo khi chạy ở profile {@code dev} và CSDL chưa có tour nào: 8 tour trên các điểm đến thật,
  * đợt khởi hành trong tháng tới, chính sách hủy, điểm đón, phụ thu, một khách mẫu, vài đơn ở các trạng thái
  * khác nhau, bài viết và cấu hình trang. Mọi thứ đi qua service nên được kiểm tra y như khi admin nhập tay.
  * Không bao giờ chạy ở môi trường thật (không bật profile {@code dev}).
@@ -209,7 +209,49 @@ class DemoDataLoader implements ApplicationRunner {
                                         new String[]{"10:30", "Di tích Đạo Dừa", "BT02"}),
                                 List.of(new String[]{"08:00", "Ao Bà Om", "TV01"},
                                         new String[]{"10:00", "Chùa Âng", "TV02"})),
-                        2_890_000, 1_990_000, true, true));
+                        2_890_000, 1_990_000, true, true),
+                new DemoTour("VLTRAON1N", "Vĩnh Long: chợ nổi Trà Ôn – cù lao Mây – nhà cổ Cai Cường",
+                        "Dậy sớm đi chợ nổi, đạp xe trên cù lao Mây, ghé nhà cổ Pháp – Hoa trăm tuổi", 1,
+                        Set.of("Vĩnh Long (cũ)"), Set.of("Chợ & ẩm thực", "Sinh thái", "Lịch sử"),
+                        List.of("/images/cho-noi.jpg", "/images/kenh-rach-2.jpg", "/images/homestay.jpg"),
+                        List.of(List.of(
+                                new String[]{"06:00", "Đi ghe tham quan chợ nổi Trà Ôn", "VL07"},
+                                new String[]{"09:00", "Đạp xe trên cù lao Mây, ghé vườn chôm chôm", "VL08"},
+                                new String[]{"11:30", "Ăn trưa cá linh, bông điên điển", null},
+                                new String[]{"14:00", "Nhà cổ Cai Cường", "VL02"})),
+                        750_000, 520_000, true, false),
+                new DemoTour("BTCONQUY1N", "Bến Tre: đền thờ Nguyễn Đình Chiểu – cồn Quy – sân chim Vàm Hồ",
+                        "Di tích nhà thơ yêu nước, vườn trái cây cồn Quy và hàng vạn cò về tổ lúc chiều tà", 1,
+                        Set.of("Bến Tre (cũ)"), Set.of("Sinh thái", "Lịch sử"),
+                        List.of("/images/song-nuoc.jpg", "/images/kenh-rach.jpg", "/images/vui-choi.jpg"),
+                        List.of(List.of(
+                                new String[]{"07:30", "Đền thờ và mộ Nguyễn Đình Chiểu", "BT05"},
+                                new String[]{"09:30", "Khu du lịch sinh thái cồn Quy, đi xuồng ba lá", "BT03"},
+                                new String[]{"11:30", "Ăn trưa trên cồn", null},
+                                new String[]{"15:30", "Sân chim Vàm Hồ, ngắm chim về tổ", "BT06"})),
+                        680_000, 480_000, false, false),
+                new DemoTour("TVDUYENHAI2N", "Trà Vinh: cồn Chim – Thiền viện Trúc Lâm – biển Ba Động 2 ngày 1 đêm",
+                        "Du lịch cộng đồng ở cồn Chim, thiền viện ven biển, bình minh Ba Động", 2,
+                        Set.of("Trà Vinh (cũ)"), Set.of("Biển", "Tâm linh", "Sinh thái"),
+                        List.of("/images/chua-hang.jpg", "/images/song-nuoc.jpg", "/images/homestay.jpg"),
+                        List.of(List.of(
+                                        new String[]{"08:30", "Cồn Chim: chèo xuồng, bắt cua, ăn cơm nhà dân", "TV07"},
+                                        new String[]{"15:00", "Thiền viện Trúc Lâm Duyên Hải", "TV06"}),
+                                List.of(
+                                        new String[]{"05:30", "Đón bình minh, tắm biển Ba Động", "TV05"},
+                                        new String[]{"10:00", "Bảo tàng Dừa sáp", "TV12"})),
+                        1_490_000, 1_050_000, true, true),
+                new DemoTour("VLBTNGHE2N", "Vĩnh Long – Bến Tre: làng nghề và miệt vườn 2 ngày 1 đêm",
+                        "Lò gốm Mang Thít, ngủ homestay An Bình, làng hoa kiểng Cái Mơn và cồn Phú Đa", 2,
+                        Set.of("Vĩnh Long (cũ)", "Bến Tre (cũ)"), Set.of("Làng nghề", "Sinh thái", "Văn hóa"),
+                        List.of("/images/lang-gom.jpg", "/images/an-binh.jpg", "/images/keo-dua.jpg"),
+                        List.of(List.of(
+                                        new String[]{"08:00", "Làng gạch gốm Mang Thít", "VL06"},
+                                        new String[]{"13:30", "Cù lao An Bình, nghỉ homestay", "VL03"}),
+                                List.of(
+                                        new String[]{"08:00", "Làng hoa kiểng Chợ Lách (Cái Mơn)", "BT13"},
+                                        new String[]{"10:30", "Cồn Phú Đa, xem làm kẹo dừa", "BT07"})),
+                        1_690_000, 1_190_000, true, true));
 
         List<List<Long>> departureIds = new ArrayList<>();
         for (DemoTour t : demo) {
