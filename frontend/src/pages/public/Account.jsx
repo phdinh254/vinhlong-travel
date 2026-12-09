@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import api, { errMsg, money, fmtDateTime, TRANG_THAI_DON } from '../../api'
 import { useAuth } from '../../auth.jsx'
 import { Alert, Badge, Loading } from '../../components/ui.jsx'
 
+const TABS = ['don', 'lich-trinh', 'ho-so']
+
 export default function Account() {
   const { user, updateUser } = useAuth()
-  const [tab, setTab] = useState('don')
+  // Tab lấy từ URL (?tab=don | lich-trinh | ho-so) để menu tài khoản ở Header mở thẳng đúng mục
+  const [sp, setSp] = useSearchParams()
+  const tab = TABS.includes(sp.get('tab')) ? sp.get('tab') : 'don'
+  const setTab = (t) => setSp(t === 'don' ? {} : { tab: t }, { replace: true })
   const [dons, setDons] = useState(null)
   const [trips, setTrips] = useState(null)
   const [p, setP] = useState({ fullName: user.fullName || '', phone: user.phone || '' })

@@ -5,6 +5,7 @@ import { useAuth } from '../auth.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import TopBar from '../components/TopBar.jsx'
 import { MAIN_MENU as MENU } from '../menus.js'
+import UserMenu from '../components/UserMenu.jsx'
 
 export default function PublicLayout() {
   const { user, isAdmin, logout } = useAuth()
@@ -36,12 +37,11 @@ export default function PublicLayout() {
               <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>
             ))}
           </nav>
-          <div className="row">
+          <div className="row head-actions">
             {user ? (
               <>
-                {isAdmin && <Link className="btn sm sun" to="/admin">Quản trị</Link>}
-                <Link to="/tai-khoan" className="small">👤 {user.fullName}</Link>
-                <button className="btn secondary sm" onClick={() => { logout(); nav('/') }}>Đăng xuất</button>
+                {isAdmin && <Link className="head-admin" to="/admin">Quản trị</Link>}
+                <UserMenu user={user} onLogout={() => { logout(); nav('/') }} />
               </>
             ) : (
               <Link className="head-login small" to="/dang-nhap">Đăng nhập</Link>

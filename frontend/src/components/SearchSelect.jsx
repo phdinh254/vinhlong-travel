@@ -10,6 +10,9 @@ const PATHS = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   chevron: <path d="m6 9 6 6 6-6" />,
   check: <path d="m5 12 5 5 9-10" />,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" /></>,
+  ticket: <><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4V8Z" /><path d="M14 6v12" strokeDasharray="2 2.5" /></>,
+  logout: <><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 16l-4-4 4-4M6 12h10" /></>,
 }
 export function Icon({ name, size = 18, className }) {
   return (
