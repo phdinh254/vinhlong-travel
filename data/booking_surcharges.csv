@@ -1,0 +1,2 @@
+﻿booking_id,surcharge_id,name,method,quantity,unit_price,amount
+5,1,Phụ thu phòng đơn,PER_UNIT,1,350000,350000

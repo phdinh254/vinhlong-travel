@@ -1,0 +1,4 @@
+﻿id,email,full_name,phone,avatar_url,role,status,created_at
+1,admin@vinhlongtour.vn,Quản trị viên,,,ADMIN,ACTIVE,2026-11-25 00:57:42.889141
+2,khach@demo.vn,Nguyễn Văn Khách,0901234567,,CUSTOMER,ACTIVE,2026-11-25 00:57:45.162416
+3,bao@gmail.com,bao,0912345678,,CUSTOMER,ACTIVE,2026-11-25 01:49:15.639050

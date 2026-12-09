@@ -1,0 +1,2 @@
+﻿id,booking_id,scope,status,reason,penalty_percent,penalty_amount,estimated_refund,requested_at,requested_by,decided_at,decided_by,decision_note,pending_booking_id
+1,4,FULL,APPROVED,,50,1445000,0,2026-11-25 08:15:03.334208,1,2026-11-25 08:15:07.548974,1,,

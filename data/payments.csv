@@ -1,0 +1,5 @@
+﻿id,booking_id,amount,method,status,reference,transaction_no,bank_code,proof_url,note,confirmed_by,paid_at,created_at
+1,1,1750000,BANK_TRANSFER,SUCCEEDED,,CK-DEMO-001,,,Khách chuyển khoản đủ,1,2026-11-25 07:57:45.343435,2026-11-25 07:57:45.343435
+2,2,477000,CASH,SUCCEEDED,,,,,Đặt cọc tại văn phòng,1,2026-11-25 07:57:45.433336,2026-11-25 07:57:45.433336
+3,4,867000,BANK_TRANSFER,SUCCEEDED,,,,,,1,2026-11-25 08:14:46.855200,2026-11-25 08:14:46.855200
+4,5,972000,PAYOS,PENDING,VL261125U2TVG-4,,,,,,,2026-11-25 08:50:25.320250

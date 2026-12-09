@@ -1,0 +1,10 @@
+﻿id,booking_id,full_name,birth_date,gender,phone,id_number,passenger_type_id,price,pickup_point_id,pickup_time,pickup_fee,status
+1,1,Nguyễn Văn Khách,1985-03-12,,,,1,650000,1,06:30:00,0,ACTIVE
+2,1,Trần Thị Mai,1987-06-20,,,,1,650000,1,06:30:00,0,ACTIVE
+3,1,Nguyễn Minh An,2017-09-01,,,,2,450000,1,06:30:00,0,ACTIVE
+4,2,Lê Hoàng Phúc,1979-11-02,,,,1,1590000,,,0,ACTIVE
+5,3,Phạm Ngọc Hân,1995-05-15,,,,1,700000,,,0,ACTIVE
+6,3,Võ Thanh Tâm,1994-08-30,,,,1,700000,,,0,ACTIVE
+7,4,Khach Thu Nghiem,1990-06-15,MALE,,,1,2890000,,,0,CANCELLED
+8,5,bao,2005-04-25,MALE,,,1,2890000,1,06:30:00,0,ACTIVE
+9,6,bao,2004-04-25,MALE,0912345678,,1,700000,2,06:30:00,0,ACTIVE

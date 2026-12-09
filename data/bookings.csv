@@ -1,0 +1,7 @@
+﻿id,code,departure_id,account_id,contact_name,contact_phone,contact_email,note,ticket_total,pickup_total,surcharge_total,total_amount,paid_amount,seats,status,hold_until,cancellation_policy_id,created_at,cancellation_fee
+1,VL261125HRQEG,1,2,Nguyễn Văn Khách,0901234567,khach@demo.vn,Gia đình có trẻ nhỏ,1750000,0,0,1750000,1750000,3,PAID,,1,2026-11-25 07:57:45.238030,0
+2,VL261125JX625,7,,Lê Hoàng Phúc,0912345678,,,1590000,0,0,1590000,477000,1,DEPOSITED,,1,2026-11-25 07:57:45.396586,0
+3,VL261125KY294,5,,Phạm Ngọc Hân,0987654321,,,1400000,0,0,1400000,0,2,EXPIRED,,1,2026-11-25 07:57:45.470295,0
+4,VL261125DENM7,10,,Khach Thu Nghiem,0909000111,,,2890000,0,0,2890000,867000,1,CANCELLED,,1,2026-11-25 08:12:25.747274,1445000
+5,VL261125U2TVG,11,3,bao,0912345678,bao@gmail.com,,2890000,0,350000,3240000,0,1,EXPIRED,,1,2026-11-25 08:50:08.532918,0
+6,VL2611253EPQZ,4,3,bao,0912345678,bao@gmail.com,,700000,0,0,700000,0,1,EXPIRED,,1,2026-11-25 09:22:09.853745,0
