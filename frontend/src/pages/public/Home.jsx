@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import api, { errMsg, fmtDate, imgUrl, money, loadCatalogs, EMPTY_CATALOGS } from '../../api'
+import api, { errMsg, fmtDate, imgUrl, loadCatalogs, EMPTY_CATALOGS } from '../../api'
 import { TourCard, Loading } from '../../components/ui.jsx'
 import { tenChuyenMuc, anhMacDinh } from '../../content/chuyenMuc.js'
 import { SO_NGAY } from '../../content/timTour.js'
@@ -11,8 +11,15 @@ import { useReveal } from '../../useReveal.js'
 import './home.css'
 
 const img = (k) => `/images/${k}.jpg`
-/** Ảnh nhân vật hero – thay bằng ảnh PNG tách nền (vd. /images/hdv.png) để nhân vật nổi trên khối tròn */
-const HERO_NHAN_VAT = img('cho-noi')
+/**
+ * Ảnh nền hero (chạy vòng): [tên ảnh trong /images, mô tả theo nguồn ở CREDITS.md, vị trí cắt dọc].
+ * Chỉ chọn ảnh có chủ thể tập trung bên phải, nửa trái thoáng, để không có gì nằm dưới tiêu đề.
+ */
+const HERO_SLIDES = [
+  ['lang-gom', 'Làng gạch gốm Mang Thít, Vĩnh Long', '50% 55%'],
+  ['mang-thit', 'Lò gạch Mang Thít, Vĩnh Long', '50% 60%'],
+  ['kenh-rach', 'Xuồng trên kênh rạch miền Tây', '50% 60%'],
+]
 /** Ảnh gallery trải nghiệm: [tên ảnh, hình dạng (sq vuông · land ngang · wide rộng · tall đứng), mô tả] — 3 hàng chạy ngang */
 const GALLERY = [
   [['vui-choi', 'land', 'Vui chơi ở ao Bà Om'], ['keo-dua', 'sq', 'Kẹo dừa Bến Tre'], ['cho-noi', 'tall', 'Chợ nổi Cái Bè'],
@@ -22,7 +29,6 @@ const GALLERY = [
   [['mang-thit', 'sq', 'Lò gạch Mang Thít'], ['ao-ba-om', 'land', 'Ao Bà Om'], ['keo-dua', 'tall', 'Làm kẹo dừa'],
     ['cho-noi', 'land', 'Ghe hàng chợ nổi'], ['homestay', 'wide', 'Không gian homestay'], ['vui-choi', 'sq', 'Trò chơi dân gian'], ['an-binh', 'tall', 'Đường làng An Bình']],
 ]
-const ngayNgan = (v) => new Date(v).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })
 
 /** Tạo link /tour?... từ tên điểm đến / loại hình (so khớp với danh mục trong DB), dự phòng bằng từ khóa */
 function tourLink(dm, { diemDen, loaiHinh }) {
@@ -37,12 +43,21 @@ function tourLink(dm, { diemDen, loaiHinh }) {
 
 export default function Home() {
   const [tours, setTours] = useState(null)
-  const [tongTour, setTongTour] = useState(0)
   const [tin, setTin] = useState([])
   const [dm, setDm] = useState(EMPTY_CATALOGS)
   const [f, setF] = useState({ destinationId: '', regionId: '', categoryId: '', soNgay: '' })
   const nav = useNavigate()
   const root = useReveal()
+  const [slide, setSlide] = useState(0)
+  const [dung, setDung] = useState(false)  // dừng tự chuyển khi rê chuột / focus vào hero
+  const doiSlide = (b) => setSlide((i) => (i + b + HERO_SLIDES.length) % HERO_SLIDES.length)
+
+  // Tự chuyển ảnh mỗi 6 giây; không tự chuyển nếu người dùng bật giảm chuyển động
+  useEffect(() => {
+    if (dung || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => doiSlide(1), 6000)
+    return () => clearInterval(t)
+  }, [dung, slide])
 
   useEffect(() => {
     // Tour phổ biến: ưu tiên tour nổi bật, bổ sung tour khác cho đủ 6
@@ -53,7 +68,6 @@ export default function Home() {
       const list = [...a.data.items]
       for (const t of b.data.items) if (list.length < 6 && !list.some((x) => x.id === t.id)) list.push(t)
       setTours(list)
-      setTongTour(b.data.total)
     }).catch(() => setTours([]))
     api.get('/api/v1/articles', { params: { size: 3 } }).then((r) => setTin(r.data.items)).catch(() => {})
     loadCatalogs().then(setDm)
@@ -65,47 +79,44 @@ export default function Home() {
     nav(`/tour${p.size ? `?${p}` : ''}`)
   }
 
-  const hero = tours?.[0]
-  const sapKhoiHanh = tours?.filter((t) => t.nextDepartureAt).sort((a, b) => a.nextDepartureAt.localeCompare(b.nextDepartureAt))[0]
-
   return (
     <div className="lp" ref={root}>
-      {/* ---------- 02 Hero (Split Hero – phong cách doanh nghiệp hiện đại) ---------- */}
-      <section className="lp-hero">
-        <div className="lp-hero-dots" aria-hidden="true" />
-        <div className="container lp-hero-grid">
+      {/* ---------- 02 Hero (ảnh tràn viền + lớp phủ xanh rừng, tự chuyển ảnh) ---------- */}
+      <section className="lp-hero" aria-roledescription="carousel" aria-label="Hình ảnh miền sông nước"
+        onMouseEnter={() => setDung(true)} onMouseLeave={() => setDung(false)}
+        onFocus={() => setDung(true)} onBlur={() => setDung(false)}>
+        <div className="lp-hero-slides" aria-live={dung ? 'polite' : 'off'}>
+          {HERO_SLIDES.map(([k, alt, pos], i) => (
+            <div key={k} className={`lp-hero-slide ${i === slide ? 'on' : ''}`} role="group" aria-roledescription="slide"
+              aria-label={`${i + 1} / ${HERO_SLIDES.length}: ${alt}`} aria-hidden={i !== slide}>
+              <img src={img(k)} alt={alt} style={{ objectPosition: pos }} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+            </div>
+          ))}
+        </div>
+        <div className="lp-hero-shade" aria-hidden="true" />
+
+        <div className="container lp-hero-in">
           <div className="lp-hero-text">
-            <h1 className="lp-in" style={{ '--d': '120ms' }}>Khám phá <span className="lp-hl">Vĩnh Long</span> theo cách của bạn</h1>
-            <p className="lp-in" style={{ '--d': '240ms' }}>Tour trọn gói miền sông nước với hướng dẫn viên bản địa. Chọn lịch, đặt chỗ và thanh toán trực tuyến chỉ trong vài phút.</p>
-            <div className="lp-cta lp-in" style={{ '--d': '360ms' }}>
-              <Link to="/tour" className="lp-btn primary lp-cta-main">Đặt tour ngay →</Link>
+            <p className="lp-eyebrow lp-in" style={{ '--d': '60ms' }}>Trải nghiệm miền Tây</p>
+            <h1 className="lp-in" style={{ '--d': '140ms' }}>Khám phá <span className="lp-grad-text">Vĩnh Long</span><br />theo cách của bạn</h1>
+            <p className="lp-hero-lead lp-in" style={{ '--d': '240ms' }}>Tour trọn gói miền sông nước với hướng dẫn viên bản địa. Chọn lịch, đặt chỗ và thanh toán trực tuyến chỉ trong vài phút.</p>
+            <div className="lp-cta lp-in" style={{ '--d': '340ms' }}>
+              <Link to="/tour" className="lp-btn accent">Đặt tour ngay <Icon name="arrow" size={18} /></Link>
+              <a href="#tour-pho-bien" className="lp-cta-link"><span className="play" aria-hidden="true" />Xem các tour nổi bật</a>
             </div>
           </div>
-
-          <div className="lp-visual">
-            <div className="lp-blob lp-in" style={{ '--d': '160ms' }} aria-hidden="true" />
-            <div className="lp-ring" aria-hidden="true" />
-            <div className="lp-figure lp-in" style={{ '--d': '260ms', backgroundImage: `url(${HERO_NHAN_VAT})` }} role="img"
-              aria-label="Người dân chèo xuồng ở chợ nổi miền Tây" />
-            {hero && (
-              <Link to={`/tour/${hero.id}`} className="lp-float f1 lp-in" style={{ '--d': '520ms' }}>
-                <small>{hero.featured ? 'Tour nổi bật' : 'Tour gợi ý'}</small>
-                <b>{hero.name}</b>
-                <span className="lp-float-price">{hero.fromPrice ? `Từ ${money(hero.fromPrice)}` : 'Liên hệ'}</span>
-              </Link>
-            )}
-            {sapKhoiHanh && (
-              <Link to={`/tour/${sapKhoiHanh.id}#lich-khoi-hanh`} className="lp-float f2 lp-in" style={{ '--d': '660ms' }}>
-                <span className="ic" aria-hidden="true">📅</span>
-                <div><b>Khởi hành {ngayNgan(sapKhoiHanh.nextDepartureAt)}</b>
-                  <small>Đang nhận khách</small></div>
-              </Link>
-            )}
-            {tongTour > 0 && (
-              <div className="lp-float f3 lp-in" style={{ '--d': '800ms' }}>
-                <b>{tongTour} tour</b><small>đang mở bán · 3 khu vực</small>
-              </div>
-            )}
+          <p className="lp-hero-cap" aria-hidden="true">{HERO_SLIDES[slide][1]}</p>
+          <div className="lp-hero-ctrl">
+            <button type="button" className="lp-hero-arrow" onClick={() => doiSlide(-1)} aria-label="Ảnh trước">
+              <Icon name="chevron" size={22} className="prev" /></button>
+            <div className="lp-hero-dotnav" role="tablist" aria-label="Chọn ảnh">
+              {HERO_SLIDES.map(([k, alt], i) => (
+                <button key={k} type="button" role="tab" aria-selected={i === slide} aria-label={alt}
+                  className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} />
+              ))}
+            </div>
+            <button type="button" className="lp-hero-arrow" onClick={() => doiSlide(1)} aria-label="Ảnh tiếp theo">
+              <Icon name="chevron" size={22} className="next" /></button>
           </div>
         </div>
 
@@ -156,7 +167,7 @@ export default function Home() {
       </section>
 
       {/* ---------- 06 Tour phổ biến ---------- */}
-      <section className="lp-sec container">
+      <section className="lp-sec container" id="tour-pho-bien">
         <Head eyebrow="Tour" title="Tour phổ biến" to="/tour" more="Xem tất cả tour" />
         {tours === null ? <Loading /> : tours.length ? (
           <div className="grid grid-3 lp-tours">{tours.map((t) => <div key={t.id} data-reveal><TourCard t={t} /></div>)}</div>
