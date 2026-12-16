@@ -64,7 +64,7 @@ export default function Account() {
           ))}</tbody>
         </table></div>
       ))}
-      {tab === 'lich-trinh' && (!trips ? <Loading /> : trips.length === 0 ? <p className="muted">Bạn chưa lưu lịch trình nào. <Link to="/goi-y-lich-trinh">Tạo lịch trình gợi ý</Link></p> : (
+      {tab === 'lich-trinh' && (!trips ? <Loading /> : trips.length === 0 ? <p className="muted">Bạn chưa lưu lịch trình nào. <Link to="/goi-y-lich-trinh">Tự lên lịch trình</Link></p> : (
         <div className="table-wrap"><table>
           <thead><tr><th>Tên lịch trình</th><th>Ngày đi</th><th>Số ngày</th><th>Lưu lúc</th><th></th></tr></thead>
           <tbody>{trips.map((t) => (

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import vn.edu.tvu.vinhlongtour.tour.domain.Departure;
 import vn.edu.tvu.vinhlongtour.tour.domain.DepartureStatus;
+import vn.edu.tvu.vinhlongtour.tour.domain.TourStatus;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -30,6 +31,16 @@ public interface DepartureRepository extends JpaRepository<Departure, Long> {
 
     /** Các đợt khách còn xem được của một tour: đang mở và chưa quá hạn nhận khách (kể cả đợt đã hết chỗ). */
     List<Departure> findByTourIdAndStatusAndBookingDeadlineAfterOrderByDepartureAt(Long tourId, DepartureStatus status, LocalDateTime now);
+
+    /** Lịch khởi hành chung: các đợt đang mở, chưa quá hạn nhận khách, thuộc tour đang bán, sắp theo ngày đi. */
+    @Query("""
+            select d from Departure d join fetch d.tour t
+            where d.status = :open and d.bookingDeadline > :now and t.status = :onSale
+            order by d.departureAt
+            """)
+    List<Departure> findUpcoming(@Param("open") DepartureStatus open,
+                                 @Param("onSale") TourStatus onSale,
+                                 @Param("now") LocalDateTime now);
 
     boolean existsByCode(String code);
 

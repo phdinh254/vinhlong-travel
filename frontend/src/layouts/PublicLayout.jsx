@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Link, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Link, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../auth.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import TopBar from '../components/TopBar.jsx'
 import { MAIN_MENU as MENU } from '../menus.js'
 import UserMenu from '../components/UserMenu.jsx'
+import { Icon } from '../components/SearchSelect.jsx'
+import { ScrollChrome } from '../components/motion.jsx'
+import { useReveal } from '../useReveal.js'
 
 export default function PublicLayout() {
   const { user, isAdmin, logout } = useAuth()
@@ -13,6 +16,11 @@ export default function PublicLayout() {
   const nav = useNavigate()
 
   const [scrolled, setScrolled] = useState(false)
+  const { pathname, hash } = useLocation()
+  const main = useReveal()  // mọi phần tử data-reveal trong các trang công khai hiện dần khi cuộn tới
+
+  // Sang trang mới thì lên đầu trang (trừ link có #neo, trang đích tự cuộn tới neo)
+  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     api.get('/api/v1/site-settings').then((r) => setCfg(r.data)).catch(() => {})
@@ -44,14 +52,21 @@ export default function PublicLayout() {
                 <UserMenu user={user} onLogout={() => { logout(); nav('/') }} />
               </>
             ) : (
-              <Link className="head-login small" to="/dang-nhap">Đăng nhập</Link>
+              // Quay lại đúng trang đang xem sau khi đăng nhập (trừ khi đang ở trang đăng nhập/đăng ký)
+              <Link className="head-login" to={pathname === '/dang-nhap' || pathname === '/dang-ky' ? '/dang-nhap' : `/dang-nhap?next=${encodeURIComponent(pathname)}`}>
+                <span className="head-login-ic"><Icon name="user" size={16} /></span>
+                <span>Đăng nhập</span>
+              </Link>
             )}
-            <Link className="btn sm sun head-cta" to="/tour">Đặt tour ngay</Link>
           </div>
         </div>
       </header>
 
-      <main><Outlet context={cfg} /></main>
+      <main ref={main}>
+        {/* key theo đường dẫn: mỗi lần chuyển trang nội dung mờ dần hiện lên */}
+        <div key={pathname} className="page-enter"><Outlet context={cfg} /></div>
+      </main>
+      <ScrollChrome />
 
       <SiteFooter cfg={cfg} />
     </>

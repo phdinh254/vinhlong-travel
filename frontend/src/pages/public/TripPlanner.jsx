@@ -71,7 +71,7 @@ export default function TripPlanner() {
 
   return (
     <div className="container section">
-      <h1>Gợi ý lịch trình</h1>
+      <h1>Tự lên lịch trình</h1>
       <p className="muted">Chọn số ngày, nhịp đi, nơi lưu trú và sở thích — hệ thống tự xếp các điểm đến thành lịch trình từng ngày có giờ cụ thể, đúng giờ mở cửa, có bữa trưa và không vượt ngân sách.</p>
 
       <div className="grid grid-aside" style={{ alignItems: 'start' }}>
@@ -92,13 +92,13 @@ export default function TripPlanner() {
             <div className="row" style={{ flexWrap: 'wrap' }}>{categories.map((c) => <label key={c.id} className="check"><input type="checkbox" checked={f.categoryIds.includes(c.id)} onChange={() => toggle('categoryIds', c.id)} />{c.name}</label>)}</div></div>
           <div className="field"><label>Khu vực ưu tiên</label>
             <div className="row" style={{ flexWrap: 'wrap' }}>{regions.map((r) => <label key={r.id} className="check"><input type="checkbox" checked={f.regionIds.includes(r.id)} onChange={() => toggle('regionIds', r.id)} />{tenKhuVuc(r.name)}</label>)}</div></div>
-          <button className="btn" disabled={busy}>{busy ? 'Đang xếp lịch…' : 'Gợi ý lịch trình'}</button>
+          <button className="btn" disabled={busy}>{busy ? 'Đang xếp lịch…' : 'Xếp lịch trình'}</button>
         </form>
 
         <div className="stack">
           <Alert>{err}</Alert>
           {busy && <Loading />}
-          {!plan && !busy && <div className="card muted">Kết quả sẽ hiện ở đây sau khi bạn bấm “Gợi ý lịch trình”.</div>}
+          {!plan && !busy && <div className="card muted">Kết quả sẽ hiện ở đây sau khi bạn bấm “Xếp lịch trình”.</div>}
           {plan && !busy && <PlanView plan={plan} />}
           {plan && !busy && (
             <div className="card">

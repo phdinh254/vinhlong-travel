@@ -5,7 +5,6 @@ import AdminLayout from './layouts/AdminLayout.jsx'
 
 import Home from './pages/public/Home.jsx'
 import About from './pages/public/About.jsx'
-import Services from './pages/public/Services.jsx'
 import Tours from './pages/public/Tours.jsx'
 import TourDetail from './pages/public/TourDetail.jsx'
 import Booking from './pages/public/Booking.jsx'
@@ -20,6 +19,7 @@ import Login from './pages/public/Login.jsx'
 import Register from './pages/public/Register.jsx'
 import Account from './pages/public/Account.jsx'
 import TripPlanner from './pages/public/TripPlanner.jsx'
+import Schedule from './pages/public/Schedule.jsx'
 
 import Dashboard from './pages/admin/Dashboard.jsx'
 import AdminTours from './pages/admin/Tours.jsx'
@@ -52,8 +52,10 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="gioi-thieu" element={<About />} />
         <Route path="tour" element={<Tours />} />
-        <Route path="dich-vu" element={<Services />} />
+        {/* Trang Dịch vụ đã bỏ: link cũ chuyển sang danh sách tour */}
+        <Route path="dich-vu" element={<Navigate to="/tour" replace />} />
         <Route path="tour/:id" element={<TourDetail />} />
+        <Route path="lich-khoi-hanh" element={<Schedule />} />
         <Route path="goi-y-lich-trinh" element={<TripPlanner />} />
         <Route path="dat-tour/:dotId" element={<Booking />} />
         <Route path="don/:maDon" element={<BookingView />} />

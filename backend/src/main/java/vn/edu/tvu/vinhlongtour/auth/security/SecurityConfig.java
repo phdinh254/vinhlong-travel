@@ -33,7 +33,7 @@ public class SecurityConfig {
     private static final String[] PUBLIC_GET = {
             "/api/v1/regions", "/api/v1/tour-categories", "/api/v1/amenities", "/api/v1/passenger-types",
             "/api/v1/surcharges", "/api/v1/cancellation-policies/current", "/api/v1/destinations", "/api/v1/destinations/*",
-            "/api/v1/tours", "/api/v1/tours/*", "/api/v1/tours/*/departures", "/api/v1/departures/*", "/api/v1/departures/*/itinerary",
+            "/api/v1/tours", "/api/v1/tours/*", "/api/v1/tours/*/departures", "/api/v1/departures", "/api/v1/departures/*", "/api/v1/departures/*/itinerary",
             "/api/v1/bookings/lookup", "/api/v1/payments/payos/return",
             "/api/v1/itineraries/lodging-presets", "/api/v1/articles", "/api/v1/articles/*", "/api/v1/site-settings", "/uploads/**"};
 

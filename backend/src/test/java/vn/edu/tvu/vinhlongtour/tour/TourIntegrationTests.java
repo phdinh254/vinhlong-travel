@@ -98,6 +98,22 @@ class TourIntegrationTests {
     }
 
     @Test
+    void upcomingScheduleListsOpenDeparturesOfToursOnSaleOnly() throws Exception {
+        long onSale = createTour(code, null);
+        publish(onSale);
+        long open = createDeparture(onSale, 10).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8).transform(j -> ((Number) JsonPath.read(j, "$.id")).longValue());
+        String draftCode = "D" + code.substring(1);
+        long draft = createTour(draftCode, null);
+
+        mvc.perform(get("/api/v1/departures"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id").value(hasItem((int) open)))
+                .andExpect(jsonPath("$[*].tourId").value(not(hasItem((int) draft))))
+                .andExpect(jsonPath("$[?(@.id == " + open + ")].tourName").exists());
+    }
+
+    @Test
     void itineraryCanGrowAndShrink() throws Exception {
         // CSDL có unique (lịch trình, số ngày): thay lịch trình nhiều/ít ngày hơn không được vướng trùng số ngày
         long tourId = createTour(code, null);

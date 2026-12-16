@@ -1,0 +1,35 @@
+/* Trang đặt tour */
+.bk h2 { font-size: 1.15rem; margin: 0; }
+.bk-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.bk-sec-head h2 { display: flex; align-items: center; gap: 10px; }
+.bk-num { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--green-soft); color: var(--green-dark); font-size: .875rem; font-weight: 700; }
+
+/* Bộ đếm hành khách */
+.bk-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.bk-counter { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
+.bk-counter-price { margin-top: 4px; color: var(--earth); font-weight: 600; font-size: .9375rem; }
+.bk-stepper { display: flex; align-items: center; gap: 10px; }
+.bk-stepper span { min-width: 20px; text-align: center; font-weight: 600; font-size: 1.05rem; }
+.bk-stepper button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--white);
+  color: var(--green-dark); font-size: 1.1rem; line-height: 1; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.bk-stepper button:hover:not(:disabled) { background: var(--green-soft); border-color: var(--green); }
+.bk-stepper button:disabled { opacity: .4; cursor: not-allowed; }
+.bk-stepper button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.bk-pax { margin-bottom: 10px; }
+.bk-pax .row { margin-bottom: 10px; }
+.bk-extra { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* Cột phải */
+.bk-aside { position: sticky; top: 80px; display: grid; gap: 16px; }
+.bk-sum h2, .bk-total h2 { margin-bottom: 14px; }
+.bk-tour { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.bk-tour img { width: 84px; height: 64px; flex: none; object-fit: cover; border-radius: 8px; }
+.bk-tour b { display: block; line-height: 1.35; }
+.bk-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 14px 0 0; font-size: .9rem; }
+.bk-dl dt { color: var(--muted); }
+.bk-dl dd { margin: 0; text-align: right; font-weight: 500; }
+
+@media (max-width: 860px) { .bk-aside { position: static; } }

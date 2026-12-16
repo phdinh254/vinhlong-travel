@@ -26,7 +26,7 @@
 .ab-facts > li:first-child { border-left: 0; }
 .ab-facts b { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--forest); line-height: 1.15; }
 .ab-facts strong { font-size: .92rem; font-weight: 500; color: var(--ink); }
-.ab-facts span { font-size: .82rem; color: var(--muted); }
+.ab-facts > li > span { font-size: .82rem; color: var(--muted); }  /* chỉ dòng chú thích, không áp vào số (CountUp) */
 
 /* Ảnh có chú thích */
 .ab-fig { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--green-soft); }
@@ -39,7 +39,7 @@
 .ab-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
 .ab-split.reverse { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .ab-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.ab-duo .ab-fig:nth-child(2) { transform: translateY(40px); }
+.ab-duo .ab-fig:nth-child(2) { margin-top: 40px; }
 .ab-duo .ab-fig img { aspect-ratio: 3/4; }
 .ab-quote { margin: 0 0 20px; padding: 4px 0 4px 20px; border-left: 3px solid var(--earth);
   font-family: var(--font-display); font-size: 1.35rem; line-height: 1.5; color: var(--forest); font-style: italic; }
@@ -109,7 +109,32 @@
   .ab-facts > li { padding: 16px; }
   .ab-facts b { font-size: 1.5rem; }
   .ab-timeline, .ab-cards, .ab-values, .ab-nature { grid-template-columns: minmax(0, 1fr); }
-  .ab-duo .ab-fig:nth-child(2) { transform: translateY(24px); }
+  .ab-duo .ab-fig:nth-child(2) { margin-top: 24px; }
   .ab-tile { min-height: 240px; }
   .ab-cta { padding: 32px 24px; }
+}
+
+/* ---------- Hiệu ứng ---------- */
+/* Ảnh hero trôi chậm lên xuống */
+.ab-hero { animation: abPan 24s ease-in-out infinite alternate; }
+@keyframes abPan { from { background-position: 50% 35%; } to { background-position: 50% 65%; } }
+/* Timeline: đường kẻ vẽ dần từ trái sang khi mục hiện ra */
+.ab-timeline li { border-top-color: transparent; }
+.ab-timeline li::after { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 2px; background: var(--line);
+  transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0ms) + 150ms); }
+.ab-timeline li::before { z-index: 1; transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transition-delay: var(--d, 0ms); }
+.ab-timeline li.in::after { transform: scaleX(1); }
+.ab-timeline li.in::before { transform: scale(1); }
+/* Thẻ văn hóa, ô thiên nhiên: phóng ảnh nhẹ khi rê chuột */
+.ab-card .ab-fig img, .ab-fig img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.ab-card:hover .ab-fig img, .ab-fig:hover img { transform: scale(1.06); }
+.ab-values li { transition: transform .35s ease; }
+.ab-values li:hover { transform: translateY(-4px); }
+.ab-values li svg { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.ab-values li:hover svg { transform: rotate(-10deg) scale(1.1); }
+@media (prefers-reduced-motion: reduce) {
+  .ab-hero { animation: none; }
+  .ab-timeline li::after, .ab-timeline li::before { transition: none; transform: none; }
+  .ab-fig img, .ab-values li, .ab-values li svg { transition: none; }
+  .ab-card:hover .ab-fig img, .ab-fig:hover img, .ab-values li:hover, .ab-values li:hover svg { transform: none; }
 }

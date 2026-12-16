@@ -8,8 +8,7 @@ export const MAIN_MENU = [
   ['/', 'Trang chủ'],
   ['/gioi-thieu', 'Giới thiệu'],
   ['/tour', 'Tour du lịch'],
-  ['/goi-y-lich-trinh', 'Gợi ý lịch trình'],
-  ['/dich-vu', 'Dịch vụ'],
+  ['/lich-khoi-hanh', 'Lịch khởi hành'],
   ['/tin-tuc', 'Tin tức'],
   ['/lien-he', 'Liên hệ'],
 ]
@@ -17,8 +16,8 @@ export const MAIN_MENU = [
 /** Cột "Khám phá" ở footer */
 export const FOOTER_EXPLORE_MENU = [
   ['/tour', 'Tour du lịch'],
-  ['/goi-y-lich-trinh', 'Gợi ý lịch trình'],
-  ['/dich-vu', 'Dịch vụ'],
+  ['/lich-khoi-hanh', 'Lịch khởi hành'],
+  ['/goi-y-lich-trinh', 'Tự lên lịch trình'],
   ['/gioi-thieu', 'Về chúng tôi'],
   ['/tin-tuc', 'Cẩm nang du lịch'],
   ['/tra-cuu', 'Tra cứu đơn đặt tour'],

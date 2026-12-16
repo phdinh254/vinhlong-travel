@@ -266,9 +266,12 @@ export default function Tours() {
             <div className="tr-custom" data-reveal>
               <div>
                 <h2>Chưa tìm thấy tour ưng ý?</h2>
-                <p>Cho chúng tôi biết số khách, ngày đi và sở thích, chúng tôi sẽ điều chỉnh lịch trình riêng cho nhóm của bạn.</p>
+                <p>Đi theo nhóm: cho chúng tôi biết số khách, ngày đi và sở thích để điều chỉnh lịch trình riêng. Muốn đi tự túc: để hệ thống xếp lịch tham quan từng ngày cho bạn.</p>
               </div>
-              <Link className="btn sun" to="/lien-he?loai=nhom">Yêu cầu tour riêng</Link>
+              <div className="tr-custom-act">
+                <Link className="btn sun shine" to="/lien-he?loai=nhom">Yêu cầu tour riêng</Link>
+                <Link className="btn ghost" to="/goi-y-lich-trinh">Tự lên lịch trình →</Link>
+              </div>
             </div>
           </section>
         </div>

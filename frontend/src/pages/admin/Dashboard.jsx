@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api, { errMsg, money, fmtDateTime, TRANG_THAI_DON } from '../../api'
 import { Alert, Badge, Loading } from '../../components/ui.jsx'
+import { Icon } from '../../components/SearchSelect.jsx'
 
 function BookingTable({ rows, extra }) {
   return (
@@ -25,39 +26,57 @@ export default function Dashboard() {
   useEffect(() => { load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
   if (!d) return err ? <Alert>{err}</Alert> : <Loading />
   const by = d.bookingsByStatus || {}
-  const stats = [
-    ['Tour đang bán', d.toursOnSale, '/admin/tours'], ['Đơn mới trong kỳ', d.newBookings, '/admin/don-dat'],
-    ['Chờ thanh toán', by.PENDING_PAYMENT ?? 0, '/admin/don-dat?status=PENDING_PAYMENT'], ['Đã cọc', by.DEPOSITED ?? 0, '/admin/don-dat?status=DEPOSITED'],
-    ['Đã thanh toán', by.PAID ?? 0, '/admin/don-dat?status=PAID'], ['Đơn cần hoàn tiền', d.bookingsNeedingRefund, '/admin/don-dat?needsRefund=true'],
-    ['Yêu cầu hủy chờ xử lý', d.pendingCancellationRequests, '/admin/yeu-cau-huy'], ['Liên hệ mới', d.newContactMessages, '/admin/lien-he'],
-    ['Tiền đã thu', money(d.collected), null], ['Tiền đã hoàn', money(d.refunded), null], ['Doanh thu ròng', money(d.netRevenue), null],
+  /** Nhóm số liệu: [tiêu đề, [[nhãn, giá trị, link, icon, cần xử lý khi > 0, là tiền]]] */
+  const groups = [
+    ['Kinh doanh', [
+      ['Tour đang bán', d.toursOnSale, '/admin/tours', 'map'],
+      ['Đơn mới trong kỳ', d.newBookings, '/admin/don-dat', 'receipt'],
+      ['Chờ thanh toán', by.PENDING_PAYMENT ?? 0, '/admin/don-dat?status=PENDING_PAYMENT', 'clock'],
+      ['Đã cọc', by.DEPOSITED ?? 0, '/admin/don-dat?status=DEPOSITED', 'wallet'],
+      ['Đã thanh toán', by.PAID ?? 0, '/admin/don-dat?status=PAID', 'check'],
+    ]],
+    ['Cần xử lý', [
+      ['Đơn cần hoàn tiền', d.bookingsNeedingRefund, '/admin/don-dat?needsRefund=true', 'refund', true],
+      ['Yêu cầu hủy chờ xử lý', d.pendingCancellationRequests, '/admin/yeu-cau-huy', 'xcircle', true],
+      ['Liên hệ mới', d.newContactMessages, '/admin/lien-he', 'mail', true],
+    ]],
+    ['Tài chính trong kỳ', [
+      ['Tiền đã thu', money(d.collected), null, 'coins', false, true],
+      ['Tiền đã hoàn', money(d.refunded), null, 'refund', false, true],
+      ['Doanh thu ròng', money(d.netRevenue), null, 'trend', false, true],
+    ]],
   ]
   return (
     <>
       <div className="admin-head"><h1>Tổng quan</h1>
-        <form className="row" onSubmit={(e) => { e.preventDefault(); load() }}>
-          <input type="date" value={range.from || ''} onChange={(e) => setRange({ ...range, from: e.target.value })} />
+        <form className="dash-range" onSubmit={(e) => { e.preventDefault(); load() }} aria-label="Chọn khoảng thời gian">
+          <Icon name="calendar" size={18} />
+          <input type="date" aria-label="Từ ngày" value={range.from || ''} onChange={(e) => setRange({ ...range, from: e.target.value })} />
           <span className="muted">→</span>
-          <input type="date" value={range.to || ''} onChange={(e) => setRange({ ...range, to: e.target.value })} />
-          <button className="btn secondary sm">Xem</button>
+          <input type="date" aria-label="Đến ngày" value={range.to || ''} onChange={(e) => setRange({ ...range, to: e.target.value })} />
+          <button className="btn sm">Xem</button>
         </form>
       </div>
       <Alert>{err}</Alert>
-      <div className="grid grid-4">
-        {stats.map(([l, v, to]) => (
-          <div key={l} className="card stat">
-            <div className="muted small">{l}</div>
-            <div className="num">{to ? <Link to={to} style={{ color: 'inherit' }}>{v}</Link> : v}</div>
+      {groups.map(([title, items]) => (
+        <section key={title} className="dash-group">
+          <h2>{title}</h2>
+          <div className="dash-stats">
+            {items.map(([l, v, to, icon, urgent, isMoney]) => {
+              const cls = `stat${urgent && v > 0 ? ' alert-on' : ''}${isMoney ? ' money' : ''}`
+              const body = <><span className="stat-ic"><Icon name={icon} size={22} /></span><span className="stat-txt"><small>{l}</small><span className="num">{v}</span></span></>
+              return to ? <Link key={l} to={to} className={cls}>{body}</Link> : <div key={l} className={cls}>{body}</div>
+            })}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
       {d.bookingsNeedingRefundList.length > 0 && (
         <>
-          <h3 style={{ marginTop: 28 }}>Đơn cần hoàn tiền</h3>
+          <h3 className="dash-sec">Đơn cần hoàn tiền</h3>
           <BookingTable rows={d.bookingsNeedingRefundList} extra={['Cần hoàn', (x) => money(x.refundDue)]} />
         </>
       )}
-      <h3 style={{ marginTop: 28 }}>Đơn mới nhất</h3>
+      <h3 className="dash-sec">Đơn mới nhất</h3>
       <BookingTable rows={d.recentBookings} />
     </>
   )

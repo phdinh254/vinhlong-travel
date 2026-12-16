@@ -6,20 +6,12 @@ import { tenChuyenMuc, anhMacDinh } from '../../content/chuyenMuc.js'
 import { SO_NGAY } from '../../content/timTour.js'
 import { tenKhuVuc } from '../../tourUtils.js'
 import SearchSelect, { Icon } from '../../components/SearchSelect.jsx'
-import { DIEM_DEN, TRAI_NGHIEM, QUY_TRINH, SO_LIEU, DANH_GIA, FAQ } from '../../content/trangChu.js'
-import { useReveal } from '../../useReveal.js'
+import { HERO_SLIDES, DIEM_DEN, TRAI_NGHIEM, LY_DO, QUY_TRINH, SO_LIEU, DANH_GIA, FAQ } from '../../content/trangChu.js'
+import { CountUp } from '../../components/motion.jsx'
+import { DepartureMini } from './Schedule.jsx'
 import './home.css'
 
 const img = (k) => `/images/${k}.jpg`
-/**
- * Ảnh nền hero (chạy vòng): [tên ảnh trong /images, mô tả theo nguồn ở CREDITS.md, vị trí cắt dọc].
- * Chỉ chọn ảnh có chủ thể tập trung bên phải, nửa trái thoáng, để không có gì nằm dưới tiêu đề.
- */
-const HERO_SLIDES = [
-  ['lang-gom', 'Làng gạch gốm Mang Thít, Vĩnh Long', '50% 55%'],
-  ['mang-thit', 'Lò gạch Mang Thít, Vĩnh Long', '50% 60%'],
-  ['kenh-rach', 'Xuồng trên kênh rạch miền Tây', '50% 60%'],
-]
 /** Ảnh gallery trải nghiệm: [tên ảnh, hình dạng (sq vuông · land ngang · wide rộng · tall đứng), mô tả] — 3 hàng chạy ngang */
 const GALLERY = [
   [['vui-choi', 'land', 'Vui chơi ở ao Bà Om'], ['keo-dua', 'sq', 'Kẹo dừa Bến Tre'], ['cho-noi', 'tall', 'Chợ nổi Cái Bè'],
@@ -47,7 +39,8 @@ export default function Home() {
   const [dm, setDm] = useState(EMPTY_CATALOGS)
   const [f, setF] = useState({ destinationId: '', regionId: '', categoryId: '', soNgay: '' })
   const nav = useNavigate()
-  const root = useReveal()
+  const [dots, setDots] = useState(null)   // đợt khởi hành sắp tới
+  const [tab, setTab] = useState('')        // lọc tour phổ biến theo khu vực
   const [slide, setSlide] = useState(0)
   const [dung, setDung] = useState(false)  // dừng tự chuyển khi rê chuột / focus vào hero
   const doiSlide = (b) => setSlide((i) => (i + b + HERO_SLIDES.length) % HERO_SLIDES.length)
@@ -60,15 +53,16 @@ export default function Home() {
   }, [dung, slide])
 
   useEffect(() => {
-    // Tour phổ biến: ưu tiên tour nổi bật, bổ sung tour khác cho đủ 6
+    // Tour phổ biến: tour nổi bật lên trước, sau đó các tour khác (lọc theo khu vực bằng tab)
     Promise.all([
-      api.get('/api/v1/tours', { params: { featured: true, size: 6 } }),
-      api.get('/api/v1/tours', { params: { size: 12 } }),
+      api.get('/api/v1/tours', { params: { featured: true, size: 12 } }),
+      api.get('/api/v1/tours', { params: { size: 24 } }),
     ]).then(([a, b]) => {
       const list = [...a.data.items]
-      for (const t of b.data.items) if (list.length < 6 && !list.some((x) => x.id === t.id)) list.push(t)
+      for (const t of b.data.items) if (!list.some((x) => x.id === t.id)) list.push(t)
       setTours(list)
     }).catch(() => setTours([]))
+    api.get('/api/v1/departures').then((r) => setDots(r.data.filter((d) => d.bookable).slice(0, 5))).catch(() => setDots([]))
     api.get('/api/v1/articles', { params: { size: 3 } }).then((r) => setTin(r.data.items)).catch(() => {})
     loadCatalogs().then(setDm)
   }, [])
@@ -79,44 +73,65 @@ export default function Home() {
     nav(`/tour${p.size ? `?${p}` : ''}`)
   }
 
+  // Tab khu vực: chỉ những khu vực có tour
+  const regionTabs = []
+  for (const t of tours || []) for (const r of t.regions || []) if (!regionTabs.some((x) => x.id === r.id)) regionTabs.push(r)
+  const shownTours = (tours || []).filter((t) => !tab || (t.regions || []).some((r) => r.id === tab)).slice(0, 6)
+  const cur = HERO_SLIDES[slide]
+
   return (
-    <div className="lp" ref={root}>
+    <div className="lp">
       {/* ---------- 02 Hero (ảnh tràn viền + lớp phủ xanh rừng, tự chuyển ảnh) ---------- */}
       <section className="lp-hero" aria-roledescription="carousel" aria-label="Hình ảnh miền sông nước"
         onMouseEnter={() => setDung(true)} onMouseLeave={() => setDung(false)}
         onFocus={() => setDung(true)} onBlur={() => setDung(false)}>
         <div className="lp-hero-slides" aria-live={dung ? 'polite' : 'off'}>
-          {HERO_SLIDES.map(([k, alt, pos], i) => (
+          {HERO_SLIDES.map(({ k, alt, pos }, i) => (
             <div key={k} className={`lp-hero-slide ${i === slide ? 'on' : ''}`} role="group" aria-roledescription="slide"
               aria-label={`${i + 1} / ${HERO_SLIDES.length}: ${alt}`} aria-hidden={i !== slide}>
-              <img src={img(k)} alt={alt} style={{ objectPosition: pos }} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+              <img src={img(k)} alt={alt} style={{ objectPosition: pos }} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} />
             </div>
           ))}
         </div>
         <div className="lp-hero-shade" aria-hidden="true" />
 
         <div className="container lp-hero-in">
-          <div className="lp-hero-text">
-            <p className="lp-eyebrow lp-in" style={{ '--d': '60ms' }}>Trải nghiệm miền Tây</p>
-            <h1 className="lp-in" style={{ '--d': '140ms' }}>Khám phá <span className="lp-grad-text">Vĩnh Long</span><br />theo cách của bạn</h1>
-            <p className="lp-hero-lead lp-in" style={{ '--d': '240ms' }}>Tour trọn gói miền sông nước với hướng dẫn viên bản địa. Chọn lịch, đặt chỗ và thanh toán trực tuyến chỉ trong vài phút.</p>
-            <div className="lp-cta lp-in" style={{ '--d': '340ms' }}>
-              <Link to="/tour" className="lp-btn accent">Đặt tour ngay <Icon name="arrow" size={18} /></Link>
+          {/* key theo slide: đổi slide thì chữ chạy lại hiệu ứng xuất hiện */}
+          <div className="lp-hero-text" key={slide}>
+            <p className="lp-eyebrow lp-in" style={{ '--d': '60ms' }}>{cur.eyebrow}</p>
+            <h1 className="lp-in" style={{ '--d': '140ms' }}>
+              {cur.title[0]}{' '}
+              <span className="lp-hl">{cur.title[1]}
+                {/* Nét lượn dưới chữ nhấn: tự vẽ ra khi đổi slide */}
+                <svg className="lp-swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18C70 8 150 4 296 10" /></svg>
+              </span>
+              <br />{cur.title[2]}
+            </h1>
+            <ul className="lp-hero-points">
+              {cur.points.map(([icon, a, b], i) => (
+                <li key={a} className="lp-in" style={{ '--d': `${260 + i * 90}ms` }}>
+                  <span className="ring"><Icon name={icon} size={20} /></span>
+                  <span>{a}<br />{b}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="lp-cta lp-in" style={{ '--d': '560ms' }}>
+              <Link to={cur.cta[1]} className="lp-btn gold shine">{cur.cta[0]} <Icon name="arrow" size={18} /></Link>
               <a href="#tour-pho-bien" className="lp-cta-link"><span className="play" aria-hidden="true" />Xem các tour nổi bật</a>
             </div>
           </div>
-          <p className="lp-hero-cap" aria-hidden="true">{HERO_SLIDES[slide][1]}</p>
+          <p className="lp-hero-cap" aria-hidden="true"><Icon name="pin" size={16} /><span>{cur.alt}</span></p>
           <div className="lp-hero-ctrl">
             <button type="button" className="lp-hero-arrow" onClick={() => doiSlide(-1)} aria-label="Ảnh trước">
-              <Icon name="chevron" size={22} className="prev" /></button>
-            <div className="lp-hero-dotnav" role="tablist" aria-label="Chọn ảnh">
-              {HERO_SLIDES.map(([k, alt], i) => (
-                <button key={k} type="button" role="tab" aria-selected={i === slide} aria-label={alt}
-                  className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} />
-              ))}
+              <Icon name="chevron" size={20} className="prev" /></button>
+            <div className="lp-hero-count" aria-live="polite" aria-label={`Ảnh ${slide + 1} trên ${HERO_SLIDES.length}`}>
+              <b aria-hidden="true">{String(slide + 1).padStart(2, '0')}</b>
+              {/* Vạch tiến độ: chạy hết 6 giây thì sang slide sau; dừng khi rê chuột */}
+              <span className={`lp-hero-progress ${dung ? 'paused' : ''}`} aria-hidden="true"><i key={slide} /></span>
+              <span aria-hidden="true">{String(HERO_SLIDES.length).padStart(2, '0')}</span>
             </div>
             <button type="button" className="lp-hero-arrow" onClick={() => doiSlide(1)} aria-label="Ảnh tiếp theo">
-              <Icon name="chevron" size={22} className="next" /></button>
+              <Icon name="chevron" size={20} className="next" /></button>
           </div>
         </div>
 
@@ -139,7 +154,7 @@ export default function Home() {
       {/* ---------- 04 Điểm đến nổi bật ---------- */}
       <section className="lp-sec container" id="diem-den">
         <Head eyebrow="Điểm đến" title="Điểm đến nổi bật" to="/gioi-thieu" more="Tìm hiểu vùng đất" />
-        <div className="lp-bento">
+        <div className="lp-bento stagger">
           {DIEM_DEN.map((d) => (
             <Link key={d.k} to={tourLink(dm, d)} className="lp-dest" data-reveal>
               <span className="bg" style={{ backgroundImage: `url(${img(d.k)})` }} aria-hidden="true" />
@@ -156,7 +171,7 @@ export default function Home() {
       {/* ---------- 05 Trải nghiệm miền Tây ---------- */}
       <section className="lp-sec container">
         <Head eyebrow="Trải nghiệm" title="Trải nghiệm miền Tây" to="/tour" more="Xem tất cả tour" />
-        <div className="lp-exp">
+        <div className="lp-exp stagger">
           {TRAI_NGHIEM.map((x) => (
             <Link key={x.k} to={tourLink(dm, x)} className="lp-exp-card" data-reveal>
               <span className="pic" style={{ backgroundImage: `url(${img(x.k)})` }} aria-hidden="true" />
@@ -166,12 +181,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 06 Tour phổ biến ---------- */}
+      {/* ---------- 06 Tour phổ biến (tab theo khu vực) ---------- */}
       <section className="lp-sec container" id="tour-pho-bien">
-        <Head eyebrow="Tour" title="Tour phổ biến" to="/tour" more="Xem tất cả tour" />
-        {tours === null ? <Loading /> : tours.length ? (
-          <div className="grid grid-3 lp-tours">{tours.map((t) => <div key={t.id} data-reveal><TourCard t={t} /></div>)}</div>
+        <Head eyebrow="Tour HOT" title="Tour phổ biến" to="/tour" more="Xem tất cả tour" />
+        {regionTabs.length > 1 && (
+          <div className="lp-tabs" role="tablist" aria-label="Lọc theo khu vực">
+            {[{ id: '', name: 'Tất cả' }, ...regionTabs].map((r) => (
+              <button key={r.id} type="button" role="tab" aria-selected={tab === r.id} className={tab === r.id ? 'on' : ''}
+                onClick={() => setTab(r.id)}>{r.id ? tenKhuVuc(r.name) : r.name}</button>
+            ))}
+          </div>
+        )}
+        {tours === null ? <Loading /> : shownTours.length ? (
+          <div className="grid grid-3 lp-tours stagger" key={tab}>{shownTours.map((t) => <div key={t.id} data-reveal><TourCard t={t} /></div>)}</div>
         ) : <p className="muted">Chưa có tour đang mở bán.</p>}
+      </section>
+
+      {/* ---------- 06b Lịch khởi hành sắp tới ---------- */}
+      {dots?.length > 0 && (
+        <section className="lp-sec container">
+          <Head eyebrow="Lên lịch ngay" title="Lịch khởi hành sắp tới" to="/lich-khoi-hanh" more="Xem toàn bộ lịch" />
+          <div className="lp-dep stagger">
+            {dots.map((d) => <DepartureMini key={d.id} d={d} />)}
+          </div>
+        </section>
+      )}
+
+      {/* ---------- 06b' Tự lên lịch trình (đi tự túc) ---------- */}
+      <section className="lp-sec container">
+        <div className="lp-plan" data-reveal="zoom">
+          <span className="bg" style={{ backgroundImage: `url(${img('kenh-rach-2')})` }} aria-hidden="true" />
+          <div className="lp-plan-txt">
+            <span className="eyebrow light">Muốn tự đi?</span>
+            <h2>Để chúng tôi xếp lịch trình cho bạn</h2>
+            <p>Chọn ngày đi, số ngày, nhịp đi, nơi ở và sở thích: hệ thống sắp xếp điểm tham quan từng ngày theo giờ mở cửa và quãng đường, kèm gợi ý tour phù hợp.</p>
+          </div>
+          <ul className="lp-plan-steps">
+            <li><Icon name="calendar" size={20} /> Chọn ngày & số ngày</li>
+            <li><Icon name="compass" size={20} /> Chọn sở thích, khu vực</li>
+            <li><Icon name="map" size={20} /> Nhận lịch trình từng giờ</li>
+          </ul>
+          <Link to="/goi-y-lich-trinh" className="lp-btn accent shine">Tự lên lịch trình <Icon name="arrow" size={18} /></Link>
+        </div>
+      </section>
+
+      {/* ---------- 06c Vì sao chọn chúng tôi ---------- */}
+      <section className="lp-sec container">
+        <Head eyebrow="Vì sao chọn chúng tôi" title="Đồng hành trên mọi nẻo sông nước" />
+        <ul className="lp-why stagger">
+          {LY_DO.map(([icon, t, d]) => (
+            <li key={t} data-reveal="zoom">
+              <span className="ic"><Icon name={icon} size={26} /></span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---------- 07 Quy trình đặt tour ---------- */}
@@ -191,10 +256,10 @@ export default function Home() {
       {/* ---------- 08 Thống kê & hình ảnh ---------- */}
       <section className="lp-proof">
         <div className="container lp-proof-grid">
-          <div className="lp-info" data-reveal>
+          <div className="lp-info" data-reveal="left">
             <h2>Hành trình được tạo nên từ những trải nghiệm đáng nhớ</h2>
             <div className="lp-stats">
-              {SO_LIEU.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}
+              {SO_LIEU.map(([n, l]) => <div key={l}><b><CountUp value={n} /></b><span>{l}</span></div>)}
             </div>
             <p className="lp-demo">* Số liệu minh họa trong giai đoạn demo, sẽ được cập nhật bằng dữ liệu thực tế.</p>
           </div>
@@ -227,10 +292,14 @@ export default function Home() {
       {tin.length > 0 && (
         <section className="lp-sec container">
           <Head eyebrow="Tạp chí" title="Tin tức & sự kiện" to="/tin-tuc" more="Xem tất cả bài viết" />
-          <div className="grid grid-3">
+          <div className="grid grid-3 stagger">
             {tin.map((n) => (
               <Link key={n.id} to={`/tin-tuc/${n.slug}`} className="lp-news" data-reveal>
-                <div className="pic"><span style={{ backgroundImage: `url(${imgUrl(n.coverImageUrl) || anhMacDinh(n)})` }} /></div>
+                <div className="pic">
+                  <span style={{ backgroundImage: `url(${imgUrl(n.coverImageUrl) || anhMacDinh(n)})` }} />
+                  {n.publishedAt && <time className="lp-date" dateTime={n.publishedAt}>
+                    <b>{String(new Date(n.publishedAt).getDate()).padStart(2, '0')}</b>Th{new Date(n.publishedAt).getMonth() + 1}</time>}
+                </div>
                 <div className="body">
                   <small><b>{tenChuyenMuc(n.category)}</b> · {fmtDate(n.publishedAt)}</small>
                   <h3>{n.title}</h3>

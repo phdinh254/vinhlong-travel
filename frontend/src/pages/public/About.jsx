@@ -1,5 +1,8 @@
 import { Link, useOutletContext } from 'react-router-dom'
 import { HERO, FACTS, OVERVIEW, HISTORY, CULTURE, PEOPLE, NATURE, VALUES } from '../../content/gioiThieu.js'
+import { LY_DO } from '../../content/trangChu.js'
+import { CountUp } from '../../components/motion.jsx'
+import { Icon } from '../../components/SearchSelect.jsx'
 import './about.css'
 
 const img = (k) => `/images/${k}.jpg`
@@ -14,15 +17,15 @@ const VALUE_ICON = {
   flag: <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
 }
 
-const Figure = ({ k, caption, className = '' }) => (
-  <figure className={`ab-fig ${className}`}>
+const Figure = ({ k, caption, className = '', reveal = 'zoom' }) => (
+  <figure className={`ab-fig ${className}`} data-reveal={reveal}>
     <img src={img(k)} alt={caption} loading="lazy" />
     <figcaption>{caption}</figcaption>
   </figure>
 )
 
 const SectionHead = ({ eyebrow, title, center = false, children }) => (
-  <div className={`ab-head${center ? ' is-center' : ''}`}>
+  <div className={`ab-head${center ? ' is-center' : ''}`} data-reveal>
     <span className="eyebrow">{eyebrow}</span>
     <h2>{title}</h2>
     {children && <p>{children}</p>}
@@ -36,17 +39,17 @@ export default function About() {
       {/* ---------- Mở đầu ---------- */}
       <section className="ab-hero" style={{ backgroundImage: `url(${img(HERO.image)})` }}>
         <div className="container ab-hero-in">
-          <span className="eyebrow light">{HERO.eyebrow}</span>
-          <h1>{HERO.title}</h1>
-          <p>{HERO.lead}</p>
+          <span className="eyebrow light lp-in" style={{ '--d': '80ms' }}>{HERO.eyebrow}</span>
+          <h1 className="lp-in" style={{ '--d': '160ms' }}>{HERO.title}</h1>
+          <p className="lp-in" style={{ '--d': '260ms' }}>{HERO.lead}</p>
         </div>
       </section>
 
       {/* ---------- Số liệu nhanh ---------- */}
       <div className="container">
-        <ul className="ab-facts">
+        <ul className="ab-facts lp-in" style={{ '--d': '360ms' }}>
           {FACTS.map(([n, label, note]) => (
-            <li key={label}><b>{n}</b><strong>{label}</strong><span>{note}</span></li>
+            <li key={label}><b><CountUp value={n} /></b><strong>{label}</strong><span>{note}</span></li>
           ))}
         </ul>
       </div>
@@ -55,9 +58,9 @@ export default function About() {
       <section className="container ab-sec ab-split">
         <div>
           <SectionHead eyebrow="Vùng đất" title={OVERVIEW.title} />
-          {OVERVIEW.paragraphs.map((p) => <p key={p.slice(0, 20)} className="ab-text">{p}</p>)}
+          {OVERVIEW.paragraphs.map((p) => <p key={p.slice(0, 20)} className="ab-text" data-reveal="left">{p}</p>)}
         </div>
-        <Figure k={OVERVIEW.image} caption={OVERVIEW.caption} className="tall" />
+        <Figure k={OVERVIEW.image} caption={OVERVIEW.caption} className="tall" reveal="right" />
       </section>
 
       {/* ---------- Lịch sử ---------- */}
@@ -66,9 +69,9 @@ export default function About() {
           <SectionHead eyebrow="Dòng chảy thời gian" title="Lịch sử" center>
             Gần ba thế kỷ hình thành và phát triển của vùng đất phía nam sông Tiền.
           </SectionHead>
-          <ol className="ab-timeline">
-            {HISTORY.map(([year, title, text]) => (
-              <li key={year}>
+          <ol className="ab-timeline" data-reveal="fade">
+            {HISTORY.map(([year, title, text], i) => (
+              <li key={year} data-reveal style={{ '--d': `${i * 120}ms` }}>
                 <span className="ab-year">{year}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -81,10 +84,10 @@ export default function About() {
       {/* ---------- Văn hóa ---------- */}
       <section className="container ab-sec">
         <SectionHead eyebrow="Bản sắc" title="Văn hóa" center />
-        <div className="ab-cards">
+        <div className="ab-cards stagger">
           {CULTURE.map((c) => (
-            <article key={c.title} className="ab-card">
-              <Figure k={c.image} caption={c.caption} />
+            <article key={c.title} className="ab-card" data-reveal>
+              <Figure k={c.image} caption={c.caption} reveal={null} />
               <div className="ab-card-body">
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
@@ -97,12 +100,12 @@ export default function About() {
       {/* ---------- Con người ---------- */}
       <section className="container ab-sec ab-split reverse">
         <div className="ab-duo">
-          {PEOPLE.images.map(([k, cap]) => <Figure key={k} k={k} caption={cap} />)}
+          {PEOPLE.images.map(([k, cap]) => <Figure key={k} k={k} caption={cap} reveal="left" />)}
         </div>
         <div>
           <SectionHead eyebrow="Hồn quê" title={PEOPLE.title} />
-          <blockquote className="ab-quote">{PEOPLE.quote}</blockquote>
-          {PEOPLE.paragraphs.map((p) => <p key={p.slice(0, 20)} className="ab-text">{p}</p>)}
+          <blockquote className="ab-quote" data-reveal="right">{PEOPLE.quote}</blockquote>
+          {PEOPLE.paragraphs.map((p) => <p key={p.slice(0, 20)} className="ab-text" data-reveal="right">{p}</p>)}
         </div>
       </section>
 
@@ -110,9 +113,9 @@ export default function About() {
       <section className="ab-band">
         <div className="container ab-sec">
           <SectionHead eyebrow="Cảnh sắc" title="Thiên nhiên" center />
-          <div className="ab-nature">
+          <div className="ab-nature stagger">
             {NATURE.map((n) => (
-              <article key={n.title} className="ab-tile" style={{ backgroundImage: `url(${img(n.image)})` }}>
+              <article key={n.title} className="ab-tile" data-reveal="zoom" style={{ backgroundImage: `url(${img(n.image)})` }}>
                 <div>
                   <h3>{n.title}</h3>
                   <p>{n.text}</p>
@@ -126,9 +129,9 @@ export default function About() {
       {/* ---------- Giá trị đặc trưng ---------- */}
       <section className="container ab-sec">
         <SectionHead eyebrow="Điều làm nên Vĩnh Long" title="Giá trị đặc trưng" center />
-        <ul className="ab-values">
+        <ul className="ab-values stagger">
           {VALUES.map(([icon, title, text]) => (
-            <li key={title}>
+            <li key={title} data-reveal>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{VALUE_ICON[icon]}</svg>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -137,9 +140,27 @@ export default function About() {
         </ul>
       </section>
 
+      {/* ---------- Vì sao chọn chúng tôi ---------- */}
+      <section className="ab-band">
+        <div className="container ab-sec">
+          <SectionHead eyebrow="Vĩnh Long Travel" title="Vì sao chọn chúng tôi" center>
+            Người con miền Tây dẫn bạn đi miền Tây: lịch trình bản địa, giá minh bạch, đồng hành suốt chuyến đi.
+          </SectionHead>
+          <ul className="lp-why stagger">
+            {LY_DO.map(([icon, t, d]) => (
+              <li key={t} data-reveal="zoom">
+                <span className="ic"><Icon name={icon} size={26} /></span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ---------- Về đơn vị + CTA ---------- */}
       <section className="container ab-sec">
-        <div className="ab-cta">
+        <div className="ab-cta" data-reveal="zoom">
           <div>
             <h2>Sẵn sàng khám phá Vĩnh Long?</h2>
             {cfg.ABOUT_HTML
@@ -147,7 +168,8 @@ export default function About() {
               : <p>Chọn một hành trình để tự mình trải nghiệm sông nước, xứ dừa và văn hóa Khmer.</p>}
           </div>
           <div className="ab-cta-actions">
-            <Link className="btn sun" to="/tour">Xem các tour</Link>
+            <Link className="btn sun shine" to="/tour">Xem các tour</Link>
+            <Link className="btn ghost" to="/lich-khoi-hanh">Lịch khởi hành</Link>
             <Link className="btn ghost" to="/lien-he">Nhờ tư vấn</Link>
           </div>
         </div>

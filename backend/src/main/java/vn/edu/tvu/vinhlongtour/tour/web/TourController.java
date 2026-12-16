@@ -60,6 +60,12 @@ public class TourController {
         return departureService.listForCustomer(id);
     }
 
+    /** Lịch khởi hành chung: mọi đợt còn nhận khách của các tour đang bán, sắp theo ngày đi. */
+    @GetMapping("/departures")
+    public List<DepartureResponse> upcomingDepartures() {
+        return departureService.listUpcoming();
+    }
+
     @GetMapping("/departures/{id}")
     public DepartureResponse departure(@PathVariable Long id) {
         return departureService.get(id, false);

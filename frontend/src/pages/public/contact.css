@@ -38,7 +38,7 @@
 
 .ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .ct-grid .span2 { grid-column: span 2; }
-.ct-grid input, .ct-grid select, .ct-grid textarea { border-radius: 12px; background: var(--white); }
+.ct-grid input, .ct-grid select, .ct-grid textarea { border-radius: 12px; background-color: var(--white); }
 .ct-guests { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-content: start; }
 .ct-label { grid-column: span 2; display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
 .ct-guests label { font-weight: 400; font-size: .8rem; color: var(--muted); margin: 0; }

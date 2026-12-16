@@ -11,6 +11,7 @@ import vn.edu.tvu.vinhlongtour.tour.domain.DeparturePickup;
 import vn.edu.tvu.vinhlongtour.tour.domain.DeparturePrice;
 import vn.edu.tvu.vinhlongtour.tour.domain.DepartureStatus;
 import vn.edu.tvu.vinhlongtour.tour.domain.Tour;
+import vn.edu.tvu.vinhlongtour.tour.domain.TourStatus;
 import vn.edu.tvu.vinhlongtour.tour.repository.DepartureRepository;
 import vn.edu.tvu.vinhlongtour.tour.repository.TourRepository;
 import vn.edu.tvu.vinhlongtour.tour.web.TourDtos.DepartureRequest;
@@ -49,6 +50,14 @@ public class DepartureService {
         this.pickupPoints = pickupPoints;
         this.itineraryPlans = itineraryPlans;
         this.clock = clock;
+    }
+
+    /** Lịch khởi hành chung của mọi tour đang bán (trang "Lịch khởi hành"). */
+    @Transactional(readOnly = true)
+    public List<DepartureResponse> listUpcoming() {
+        LocalDateTime now = now();
+        return departures.findUpcoming(DepartureStatus.OPEN, TourStatus.ON_SALE, now)
+                .stream().map(d -> DepartureResponse.from(d, now)).toList();
     }
 
     /** Đợt khách xem được: tour đang bán, đợt đang mở, chưa quá hạn nhận khách (đợt hết chỗ vẫn hiện, không đặt được). */

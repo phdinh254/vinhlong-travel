@@ -331,7 +331,7 @@ class DemoDataLoader implements ApplicationRunner {
                 SettingKey.EMAIL, "lienhe@vinhlongtour.vn",
                 SettingKey.ADDRESS, "Đường 2/9, phường 1, TP. Vĩnh Long (địa chỉ demo)",
                 SettingKey.SUPPORT_HOURS, "Hỗ trợ 7:00 – 21:00",
-                SettingKey.MAP_EMBED_URL, "https://www.google.com/maps?q=10.2537,105.9722&output=embed",
+                SettingKey.MAP_EMBED_URL, "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7860.339591670288!2d106.34814267617048!3d9.9198128146278!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a0175ea296facb%3A0x55ded92e29068221!2zxJDhuqFpIEjhu41jIFRyw6AgVmluaA!5e0!3m2!1svi!2s!4v1797384377149!5m2!1svi!2s",
                 SettingKey.ABOUT_HTML, "<p>VinhLong Tour tổ chức tour trong ngày và nhiều ngày ở Vĩnh Long, Bến Tre, Trà Vinh.</p>",
                 SettingKey.TERMS_HTML, "<p>Khách đặt cọc tối thiểu 30% để giữ chỗ; trả đủ trước ngày khởi hành.</p>",
                 SettingKey.PRIVACY_HTML, "<p>Thông tin khách chỉ dùng để liên hệ và làm thủ tục cho chuyến đi.</p>",

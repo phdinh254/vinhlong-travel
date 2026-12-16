@@ -3,6 +3,32 @@
  * `diemDen` / `loaiHinh` được so khớp theo TÊN với danh mục trong database để tạo link lọc tour.
  */
 
+/**
+ * Slide hero (tự chuyển): ảnh nền trong /images, vị trí cắt, dòng chữ nhỏ, tiêu đề [trước, chữ nhấn, dòng 2],
+ * 3 điểm nhấn [icon, dòng 1, dòng 2] và nút.
+ * Chỉ chọn ảnh có chủ thể bên phải, nửa trái thoáng để không có gì nằm dưới chữ.
+ */
+export const HERO_SLIDES = [
+  {
+    k: 'lang-gom', pos: '50% 55%', alt: 'Làng gạch gốm Mang Thít, Vĩnh Long',
+    eyebrow: 'Trải nghiệm miền Tây', title: ['Khám phá', 'Vĩnh Long', 'theo cách của bạn'],
+    points: [['leaf', 'Hướng dẫn viên', 'bản địa'], ['boat', 'Đặt chỗ và', 'thanh toán trực tuyến'], ['calendar', 'Lịch khởi hành', 'cố định mỗi tuần']],
+    cta: ['Đặt tour ngay', '/tour'],
+  },
+  {
+    k: 'mang-thit', pos: '50% 60%', alt: 'Lò gạch Mang Thít, Vĩnh Long',
+    eyebrow: 'Làng nghề trăm năm', title: ['Đi giữa', '“vương quốc đỏ”', 'Mang Thít'],
+    points: [['kiln', 'Hàng trăm lò gạch', 'bên sông Cổ Chiên'], ['users', 'Xem nghệ nhân', 'nặn gốm bằng tay'], ['map', 'Kết hợp cù lao', 'An Bình một ngày']],
+    cta: ['Xem tour làng nghề', '/tour?q=Mang%20Th%C3%ADt'],
+  },
+  {
+    k: 'kenh-rach', pos: '50% 60%', alt: 'Xuồng trên kênh rạch miền Tây',
+    eyebrow: 'Sông nước miệt vườn', title: ['Xuôi xuồng ba lá', 'qua kênh rạch', 'dừa nước'],
+    points: [['boat', 'Chèo xuồng dưới', 'tán dừa nước'], ['leaf', 'Vườn trái cây,', 'đờn ca tài tử'], ['pin', 'Homestay nhà vườn', 'trên cù lao']],
+    cta: ['Xem lịch khởi hành', '/lich-khoi-hanh'],
+  },
+]
+
 /** Điểm đến nổi bật (ô đầu tiên là ô lớn của lưới bento) */
 export const DIEM_DEN = [
   { k: 'an-binh', ten: 'Cù lao An Bình', noi: 'Vĩnh Long', loai: 'Sinh thái miệt vườn', diemDen: 'Cù lao An Bình' },
@@ -20,6 +46,16 @@ export const TRAI_NGHIEM = [
   { k: 'chua-ang', ten: 'Văn hóa Khmer', mo: 'Chùa cổ, kiến trúc tháp nhọn và nhịp sống của đồng bào Khmer.', diemDen: 'Chùa Âng' },
   { k: 'lang-gom', ten: 'Làng nghề gạch gốm', mo: 'Đi giữa “vương quốc đỏ” với hàng trăm lò gạch hình vòm.', loaiHinh: 'Làng nghề' },
   { k: 'van-thanh-mieu', ten: 'Di tích & lịch sử', mo: 'Văn Thánh Miếu, khu di tích Đồng Khởi và chuyện đất học.', loaiHinh: 'Văn hóa' },
+]
+
+/** Vì sao chọn chúng tôi: [icon (xem Icon trong SearchSelect.jsx), tiêu đề, mô tả] */
+export const LY_DO = [
+  ['compass', 'Lịch trình bản địa', 'Thiết kế bởi người con miền Tây, đi những nơi ít đoàn khách biết tới.'],
+  ['shield', 'Giá minh bạch', 'Giá theo từng loại khách, phụ thu hiện rõ trước khi xác nhận đặt.'],
+  ['calendar', 'Khởi hành đều đặn', 'Lịch khởi hành cố định, xem số chỗ còn lại theo thời gian thực.'],
+  ['wallet', 'Thanh toán linh hoạt', 'Đặt cọc hoặc thanh toán đủ qua payOS, chuyển khoản hay tiền mặt.'],
+  ['boat', 'Trải nghiệm thật', 'Chèo xuồng, làm kẹo dừa, ngủ nhà vườn cùng người dân địa phương.'],
+  ['headset', 'Hỗ trợ tận tâm', 'Tư vấn trước chuyến đi và đồng hành suốt hành trình.'],
 ]
 
 /** Quy trình đặt tour */
